@@ -1,0 +1,14 @@
+<resources>
+    <color name="world_back">#17251E</color>
+    <color name="panel_back">#F0182028</color>
+    <color name="hud_back">#DD111820</color>
+    <color name="text_primary">#FFEDE5D5</color>
+    <color name="text_gold">#FFFFE3A5</color>
+    <color name="text_muted">#FFBDE4B7</color>
+    <color name="hp_red">#FFC94B43</color>
+    <color name="mp_blue">#FF477FC0</color>
+    <color name="bar_track">#FF242424</color>
+    <color name="button_green">#FF536C59</color>
+    <color name="button_red">#FF8C493D</color>
+    <color name="button_blue">#FF536D91</color>
+</resources>
