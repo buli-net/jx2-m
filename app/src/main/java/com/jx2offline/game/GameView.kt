@@ -17,6 +17,8 @@ import kotlin.math.min
 import kotlin.math.sin
 import kotlin.math.sqrt
 
+import com.jx2offline.R
+
 private data class Mob(
     var x: Float, var y: Float, var hp: Int = 50, var alive: Boolean = true,
     var hitFlash: Float = 0f
