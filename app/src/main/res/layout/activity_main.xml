@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/gameRoot" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/world_back">
+
+    <com.jx2offline.game.GameView
+        android:id="@+id/gameWorld" android:layout_width="match_parent" android:layout_height="match_parent" />
+
+    <!-- Top-left character HUD -->
+    <LinearLayout android:id="@+id/characterHud" android:layout_width="@dimen/dp_230" android:layout_height="wrap_content"
+        android:layout_gravity="top|start" android:layout_margin="@dimen/dp_10" android:orientation="vertical"
+        android:padding="@dimen/dp_10" android:background="@drawable/bg_hud">
+        <TextView android:id="@+id/txtPlayer" style="@style/GameHudTitle" android:text="@string/player_level_placeholder" />
+        <TextView android:id="@+id/txtHp" style="@style/GameHudText" android:text="@string/hp_placeholder" />
+        <ProgressBar android:id="@+id/progressHp" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="@dimen/dp_7" android:max="100" android:progress="100" android:progressTint="@color/hp_red" android:progressBackgroundTint="@color/bar_track" />
+        <TextView android:id="@+id/txtMp" style="@style/GameHudText" android:text="@string/mp_placeholder" />
+        <ProgressBar android:id="@+id/progressMp" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="@dimen/dp_6" android:max="100" android:progress="60" android:progressTint="@color/mp_blue" android:progressBackgroundTint="@color/bar_track" />
+        <TextView android:id="@+id/txtExp" style="@style/GameHudSmall" android:text="@string/exp_placeholder" />
+    </LinearLayout>
+
+    <!-- Location and system actions -->
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="top|end"
+        android:layout_margin="@dimen/dp_10" android:gravity="center_vertical" android:orientation="horizontal">
+        <TextView android:id="@+id/txtMap" style="@style/GameHudTitle" android:layout_marginEnd="@dimen/dp_8" android:padding="@dimen/dp_10" android:background="@drawable/bg_hud" android:text="@string/map_village" />
+        <TextView android:id="@+id/txtOffline" style="@style/GameHudSmall" android:padding="@dimen/dp_10" android:background="@drawable/bg_hud" android:text="@string/offline_label" />
+        <Button android:id="@+id/btnMenu" style="@style/GameActionButton" android:layout_marginStart="@dimen/dp_6" android:text="@string/button_menu" />
+    </LinearLayout>
+
+    <!-- Bottom-left movement control -->
+    <com.jx2offline.game.JoystickView android:id="@+id/joystick" android:layout_width="@dimen/dp_132" android:layout_height="@dimen/dp_132"
+        android:layout_gravity="bottom|start" android:layout_margin="@dimen/dp_14" android:contentDescription="@string/hint_move">
+        <View android:id="@+id/joystickBase" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_joystick_base" />
+        <View android:id="@+id/joystickKnob" android:layout_width="@dimen/dp_52" android:layout_height="@dimen/dp_52" android:layout_gravity="center" android:background="@drawable/bg_joystick_knob" />
+    </com.jx2offline.game.JoystickView>
+
+    <!-- Bottom-right actions -->
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/dp_14" android:gravity="center" android:orientation="horizontal">
+        <Button android:id="@+id/btnCharacter" style="@style/GameActionButton" android:text="@string/button_character" />
+        <Button android:id="@+id/btnBag" style="@style/GameActionButton" android:text="@string/button_bag" />
+        <Button android:id="@+id/btnQuest" style="@style/GameActionButton" android:text="@string/button_quest" />
+        <Button android:id="@+id/btnSkill" style="@style/GameSkillButton" android:text="@string/button_skill" />
+        <Button android:id="@+id/btnAttack" style="@style/GameAttackButton" android:text="@string/button_attack" />
+    </LinearLayout>
+
+    <!-- XML-driven information panel -->
+    <LinearLayout android:id="@+id/infoPanel" android:layout_width="match_parent" android:layout_marginStart="@dimen/dp_28" android:layout_marginEnd="@dimen/dp_28" android:layout_height="wrap_content"
+        android:layout_gravity="center" android:orientation="vertical" android:padding="@dimen/dp_18"
+        android:background="@drawable/bg_panel" android:visibility="gone">
+        <TextView android:id="@+id/txtPanelTitle" style="@style/GamePanelTitle" android:text="@string/panel_character" />
+        <TextView android:id="@+id/txtPanelBody" style="@style/GamePanelBody" android:text="@string/panel_body_placeholder" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end" android:orientation="horizontal">
+            <Button android:id="@+id/btnPanelAction" style="@style/GameActionButton" android:text="@string/button_interact" android:visibility="gone" />
+            <Button android:id="@+id/btnPanelClose" style="@style/GameActionButton" android:text="@string/button_close" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- XML-driven game menu -->
+    <LinearLayout android:id="@+id/menuPanel" android:layout_width="match_parent" android:layout_marginStart="@dimen/dp_42" android:layout_marginEnd="@dimen/dp_42" android:layout_height="wrap_content"
+        android:layout_gravity="center" android:orientation="vertical" android:padding="@dimen/dp_18"
+        android:background="@drawable/bg_panel" android:visibility="gone">
+        <TextView style="@style/GamePanelTitle" android:text="@string/game_title" />
+        <TextView android:id="@+id/txtMenuMap" style="@style/GamePanelBody" android:gravity="center" android:text="@string/map_village" />
+        <Button android:id="@+id/btnNextMap" style="@style/GameActionButton" android:layout_gravity="center_horizontal" android:text="@string/button_next_map" />
+        <TextView android:id="@+id/txtSaveState" style="@style/GameHudSmall" android:layout_gravity="center_horizontal" android:text="@string/save_label" />
+        <Button android:id="@+id/btnMenuClose" style="@style/GameActionButton" android:layout_gravity="center_horizontal" android:text="@string/button_close" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/txtToast" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal" android:layout_marginTop="@dimen/dp_82" android:padding="@dimen/dp_12"
+        android:background="@drawable/bg_toast" android:textColor="@color/text_gold" android:textSize="@dimen/sp_14"
+        android:visibility="gone" />
+</FrameLayout>
