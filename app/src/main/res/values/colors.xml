@@ -1,0 +1,13 @@
+<resources>
+    <color name="game_background">#17251E</color>
+    <color name="hud_panel">#DD111820</color>
+    <color name="hud_text_primary">#FFFFE4B0</color>
+    <color name="hud_text_secondary">#FFE8E0D0</color>
+    <color name="status_text">#FFBCE6B7</color>
+    <color name="hp_bar">#FFC94B43</color>
+    <color name="mp_bar">#FF477FC0</color>
+    <color name="exp_bar">#FFD6A84F</color>
+    <color name="button_surface">#FF536C59</color>
+    <color name="button_primary">#FF9C493A</color>
+    <color name="button_text">#FFFFFFFF</color>
+</resources>
