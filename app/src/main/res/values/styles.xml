@@ -1,0 +1,10 @@
+<resources>
+    <style name="GameHudTitle"><item name="android:textColor">@color/text_gold</item><item name="android:textSize">@dimen/sp_14</item><item name="android:textStyle">bold</item></style>
+    <style name="GameHudText"><item name="android:textColor">@color/text_primary</item><item name="android:textSize">@dimen/sp_11</item><item name="android:layout_marginTop">@dimen/dp_3</item></style>
+    <style name="GameHudSmall"><item name="android:textColor">@color/text_muted</item><item name="android:textSize">@dimen/sp_11</item><item name="android:layout_marginTop">@dimen/dp_4</item></style>
+    <style name="GamePanelTitle"><item name="android:textColor">@color/text_gold</item><item name="android:textSize">@dimen/sp_20</item><item name="android:textStyle">bold</item><item name="android:gravity">center</item><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:layout_marginBottom">@dimen/dp_14</item></style>
+    <style name="GamePanelBody"><item name="android:textColor">@color/text_primary</item><item name="android:textSize">@dimen/sp_15</item><item name="android:lineSpacingExtra">@dimen/dp_5</item><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:layout_marginBottom">@dimen/dp_14</item></style>
+    <style name="GameActionButton"><item name="android:backgroundTint">@color/button_green</item><item name="android:textColor">@color/text_on_button</item><item name="android:textSize">@dimen/sp_11</item><item name="android:minWidth">@dimen/dp_0</item><item name="android:paddingStart">@dimen/dp_10</item><item name="android:paddingEnd">@dimen/dp_10</item><item name="android:layout_margin">@dimen/dp_3</item></style>
+    <style name="GameSkillButton" parent="GameActionButton"><item name="android:backgroundTint">@color/button_blue</item></style>
+    <style name="GameAttackButton" parent="GameActionButton"><item name="android:backgroundTint">@color/button_red</item><item name="android:textStyle">bold</item></style>
+</resources>

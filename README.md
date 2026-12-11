@@ -11,7 +11,7 @@ app/src/main/
 │   ├── MainActivity.kt       # Activity lifecycle and XML UI wiring
 │   ├── GameView.kt           # Real-time isometric world renderer only
 │   ├── GameWorld.kt          # Character/world state, combat, quest and save
-│   └── JoystickView.kt       # Two-axis movement input view
+│   └── JoystickView.kt       # Touch-only movement input; visuals are XML
 └── res/
     ├── layout/activity_main.xml
     ├── drawable/             # Reusable panel, HUD and toast backgrounds
@@ -20,7 +20,7 @@ app/src/main/
 
 ## UI/rendering boundary
 
-All regular interface elements are Android XML: character HUD, HP/MP/EXP bars, map label, offline indicator, action buttons, information panels, menu and toast. Canvas is reserved for the isometric terrain, player, NPCs, mobs and real-time attack effect. The joystick is a small custom input view placed and sized by XML.
+All regular interface elements are Android XML: character HUD, HP/MP/EXP bars, map label, offline indicator, action buttons, information panels, menu and toast. Canvas is reserved for the isometric terrain, player, NPCs, mobs and real-time attack effect. The joystick is a touch-only container: its base and knob are ordinary XML child views with drawable resources. No Canvas is used for HUD, controls, panels, or joystick visuals. UI dimensions are centralized in dimens.xml; UI colors are centralized in colors.xml.
 
 ## Prototype features
 
